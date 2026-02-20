@@ -1,42 +1,28 @@
-# Rust Template [![Github Actions][gha-badge]][gha] [![License: MIT][license-badge]][license]
+# Rust Template
 
-[gha]: https://github.com/PaulRBerg/rust-template/actions
-[gha-badge]: https://github.com/PaulRBerg/rust-template/actions/workflows/ci.yml/badge.svg
-[license]: https://opensource.org/licenses/MIT
-[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg
-
-A template for developing Rust projects, with sensible defaults.
+A minimal template for Rust projects with formatting, linting, and CI pre-configured.
 
 ## Getting Started
 
-Click the [`Use this template`](https://github.com/PaulRBerg/rust-template/generate) button at the top of the page to
-create a new repository with this repo as the initial state.
+1. Create a new repository from this template.
+2. Update `Cargo.toml` with your project name and details.
+3. Replace `src/main.rs` with your code.
 
-## Features
+## Development
 
-### Sensible Defaults
+This project uses [just](https://github.com/casey/just) as a task runner. Run `just` to see available commands:
 
-This template comes with sensible default configurations in the following files:
-
-```text
-├── .editorconfig
-├── .gitignore
-├── .prettierrc.yml
-├── Cargo.toml
-├── justfile
-└── rustfmt.toml
+```
+just full-check  # Check formatting + clippy lints
+just full-write  # Auto-format code
+just test        # Run tests
+just build       # Build the project
+just run         # Run the program
 ```
 
-### GitHub Actions
+## CI
 
-This template comes with GitHub Actions pre-configured. Your code will be linted and tested on every push and pull
-request made to the `main` branch.
-
-You can edit the CI script in [.github/workflows/ci.yml](./.github/workflows/ci.yml).
-
-## Usage
-
-See [The Rust Book](https://doc.rust-lang.org/book/) and [The Cargo Book](https://doc.rust-lang.org/cargo/index.html).
+GitHub Actions runs formatting checks and tests on every push to `main` and on pull requests.
 
 ## License
 
